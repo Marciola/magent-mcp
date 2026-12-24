@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.magentlab/magent",
+  "title": "Magent",
+  "description": "844 tools (842 calculators + 2 code tools): cited clinical calculators, ICD-10-CM, RxNorm and LOINC",
+  "version": "1.0.2",
+  "websiteUrl": "https://magentlab.com/docs/mcp",
+  "repository": {
+    "url": "https://github.com/Marciola/magent-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@magentlab/mcp",
+      "version": "1.0.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "X402_PRIVATE_KEY",
+          "description": "32-byte hex spending key for Base USDC (0x + 64 hex). Required only to pay tools/call. Use a dedicated low-balance wallet.",
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "MAGENT_MAX_USDC_PER_CALL",
+          "description": "Max USDC this process will sign per call. Default 0.05. Product calls cost $0.005.",
+          "format": "string",
+          "default": "0.05"
+        },
+        {
+          "name": "MAGENT_PAY_TO",
+          "description": "Expected Magent payTo. Defaults to 0x836Be278f1739fB4308091cD1852F7971Bc19Ee2. Override only if Magent publishes a new receiver.",
+          "format": "string",
+          "default": "0x836Be278f1739fB4308091cD1852F7971Bc19Ee2"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.magentlab.com/mcp"
+    }
+  ]
+}
